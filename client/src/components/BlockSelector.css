@@ -1,0 +1,242 @@
+.block-selector-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.block-selector {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 900px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.block-selector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.block-selector-header h3 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.block-selector-search {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: white;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.block-selector-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 24px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+}
+
+.empty-state p {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+.empty-state p:first-child {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.blocks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.block-item {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.block-item:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+.block-preview {
+    margin-bottom: 12px;
+}
+
+.block-content {
+    color: #374151;
+    line-height: 1.4;
+    font-size: 0.875rem;
+    max-height: 100px;
+    overflow: hidden;
+    position: relative;
+}
+
+.block-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(transparent, white);
+}
+
+.block-item:hover .block-content::after {
+    background: linear-gradient(transparent, #f8fafc);
+}
+
+.block-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.block-title {
+    font-weight: 500;
+    color: #1f2937;
+    flex: 1;
+    margin-right: 8px;
+}
+
+.block-date {
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+.block-insert-hint {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #3b82f6;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transform: translateY(100%);
+    transition: transform 0.2s;
+}
+
+.block-item:hover .block-insert-hint {
+    transform: translateY(0);
+}
+
+/* Стили для прокрутки */
+.block-selector-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.block-selector-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.block-selector-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.block-selector-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .block-selector {
+        margin: 10px;
+        max-height: 90vh;
+    }
+
+    .block-selector-header {
+        padding: 16px 20px;
+    }
+
+    .block-selector-header h3 {
+        font-size: 1.125rem;
+    }
+
+    .block-selector-search {
+        padding: 12px 20px;
+    }
+
+    .block-selector-content {
+        padding: 12px 20px;
+    }
+
+    .blocks-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .block-item {
+        padding: 12px;
+    }
+}
