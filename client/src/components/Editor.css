@@ -1,0 +1,356 @@
+/* Выпадающие меню */
+.menu-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 120px;
+    height: 36px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.menu-trigger:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.menu-trigger.is-active {
+    background: #3b82f6;
+    color: white;
+}
+
+.menu-trigger.is-active:hover {
+    background: #2563eb;
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+    transition: transform 0.2s ease;
+}
+
+.menu-trigger:hover .dropdown-arrow {
+    transform: translateY(1px);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 150px;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 4px;
+    z-index: 1000;
+    animation: dropdownAppear 0.2s ease-out;
+}
+
+/* Секции в выпадающем меню */
+.dropdown-section {
+    margin-bottom: 8px;
+}
+
+.dropdown-section:last-child {
+    margin-bottom: 0;
+}
+
+.dropdown-section-title {
+    padding: 6px 12px 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #f3f4f6;
+    margin-bottom: 4px;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 8px 0;
+}
+
+/* Улучшенные стили для кнопок в выпадающем меню */
+.dropdown-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-bottom: 2px;
+}
+
+.dropdown-menu button:last-child {
+    margin-bottom: 0;
+}
+
+.dropdown-menu button:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.dropdown-menu button.is-active {
+    background: #3b82f6;
+    color: white;
+}
+
+.dropdown-menu button.is-active:hover {
+    background: #2563eb;
+}
+
+@keyframes dropdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Адаптивность для выпадающих меню */
+@media (max-width: 768px) {
+    .menu-trigger {
+        min-width: 100px;
+        height: 32px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .dropdown-menu {
+        min-width: 120px;
+    }
+
+    .dropdown-menu button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+/* FloatingMenu - появляется при клике на пустую строку */
+.floating-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    z-index: 1000;
+}
+
+.floating-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 36px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.floating-menu button:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.floating-menu button.is-active {
+    background: #3b82f6;
+    color: white;
+}
+
+.floating-menu button.is-active:hover {
+    background: #2563eb;
+}
+
+/* BubbleMenu - появляется при выделении текста */
+.bubble-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 6px;
+    z-index: 1000;
+}
+
+.bubble-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.bubble-menu button:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.bubble-menu button.is-active {
+    background: #3b82f6;
+    color: white;
+}
+
+.bubble-menu button.is-active:hover {
+    background: #2563eb;
+}
+
+/* Разделитель */
+.bubble-menu .divider {
+    width: 1px;
+    height: 24px;
+    background: #e1e5e9;
+    margin: 0 4px;
+}
+
+/* Цветовой пикер */
+.bubble-menu input[type="color"] {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bubble-menu input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.bubble-menu input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 3px;
+    width: 100%;
+    height: 100%;
+}
+
+.bubble-menu input[type="color"]:hover {
+    border-color: #9ca3af;
+    transform: scale(1.05);
+}
+
+/* Анимации появления */
+.floating-menu,
+.bubble-menu {
+    animation: menuAppear 0.2s ease-out;
+}
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .floating-menu {
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .floating-menu button {
+        min-width: 36px;
+        height: 32px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .bubble-menu {
+        padding: 4px;
+        gap: 2px;
+    }
+
+    .bubble-menu button {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .bubble-menu input[type="color"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .bubble-menu .divider {
+        height: 20px;
+        margin: 0 2px;
+    }
+}
+
+/* Стили для эмодзи кнопок */
+.bubble-menu button[title*="ссылка"] {
+    font-size: 16px;
+}
+
+/* Стили для стрелок выравнивания */
+.bubble-menu button[title*="краю"],
+.bubble-menu button[title*="центру"] {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Hover эффекты */
+.floating-menu button,
+.bubble-menu button {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Стили для активного состояния */
+.floating-menu button.is-active,
+.bubble-menu button.is-active {
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.floating-menu button.is-active:hover,
+.bubble-menu button.is-active:hover {
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+}

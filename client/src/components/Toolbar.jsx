@@ -1,31 +1,12 @@
 import React from "react";
+import { createEditorActions } from "./editorActions";
 
 const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
     if (!editor) {
         return null;
     }
 
-    const addLink = () => {
-        const url = window.prompt("Введите URL ссылки:");
-        if (url) {
-            editor.chain().focus().setLink({ href: url }).run();
-        }
-    };
-
-    const addImage = () => {
-        const url = window.prompt("Введите URL изображения:");
-        if (url) {
-            editor.chain().focus().setImage({ src: url }).run();
-        }
-    };
-
-    const handleTextColor = (color) => {
-        editor.chain().focus().setColor(color).run();
-    };
-
-    const handleHighlight = (color) => {
-        editor.chain().focus().setHighlight({ color: color }).run();
-    };
+    const actions = createEditorActions(editor);
 
     return (
         <div className="toolbar">
@@ -34,7 +15,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("bold") ? "active" : ""
                     }`}
-                    onClick={() => editor.chain().focus().toggleBold().run()}
+                    onClick={actions.toggleBold}
                     title="Жирный"
                 >
                     <strong>B</strong>
@@ -43,7 +24,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("italic") ? "active" : ""
                     }`}
-                    onClick={() => editor.chain().focus().toggleItalic().run()}
+                    onClick={actions.toggleItalic}
                     title="Курсив"
                 >
                     <em>I</em>
@@ -52,9 +33,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("underline") ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().toggleUnderline().run()
-                    }
+                    onClick={actions.toggleUnderline}
                     title="Подчеркнутый"
                 >
                     <u>U</u>
@@ -63,7 +42,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("strike") ? "active" : ""
                     }`}
-                    onClick={() => editor.chain().focus().toggleStrike().run()}
+                    onClick={actions.toggleStrike}
                     title="Зачеркнутый"
                 >
                     <s>S</s>
@@ -75,9 +54,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("heading", { level: 1 }) ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().toggleHeading({ level: 1 }).run()
-                    }
+                    onClick={actions.toggleHeading1}
                     title="Заголовок 1"
                 >
                     H1
@@ -86,9 +63,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("heading", { level: 2 }) ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().toggleHeading({ level: 2 }).run()
-                    }
+                    onClick={actions.toggleHeading2}
                     title="Заголовок 2"
                 >
                     H2
@@ -97,9 +72,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("heading", { level: 3 }) ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().toggleHeading({ level: 3 }).run()
-                    }
+                    onClick={actions.toggleHeading3}
                     title="Заголовок 3"
                 >
                     H3
@@ -111,9 +84,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("bulletList") ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().toggleBulletList().run()
-                    }
+                    onClick={actions.toggleBulletList}
                     title="Маркированный список"
                 >
                     • Список
@@ -122,9 +93,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive("orderedList") ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().toggleOrderedList().run()
-                    }
+                    onClick={actions.toggleOrderedList}
                     title="Нумерованный список"
                 >
                     1. Список
@@ -136,9 +105,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive({ textAlign: "left" }) ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().setTextAlign("left").run()
-                    }
+                    onClick={actions.setTextAlignLeft}
                     title="Выровнять по левому краю"
                 >
                     ⬅
@@ -147,9 +114,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive({ textAlign: "center" }) ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().setTextAlign("center").run()
-                    }
+                    onClick={actions.setTextAlignCenter}
                     title="Выровнять по центру"
                 >
                     ↔
@@ -158,9 +123,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         editor.isActive({ textAlign: "right" }) ? "active" : ""
                     }`}
-                    onClick={() =>
-                        editor.chain().focus().setTextAlign("right").run()
-                    }
+                    onClick={actions.setTextAlignRight}
                     title="Выровнять по правому краю"
                 >
                     ➡
@@ -184,7 +147,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                 <input
                     type="color"
                     className="color-picker"
-                    onChange={(e) => handleTextColor(e.target.value)}
+                    onChange={(e) => actions.setTextColor(e.target.value)}
                     title="Цвет текста"
                     defaultValue="#000000"
                 />
@@ -200,14 +163,14 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
             <div className="toolbar-group">
                 <button
                     className="toolbar-btn"
-                    onClick={addLink}
+                    onClick={actions.addLink}
                     title="Добавить ссылку"
                 >
                     🔗
                 </button>
                 <button
                     className="toolbar-btn"
-                    onClick={addImage}
+                    onClick={actions.insertImage}
                     title="Добавить изображение"
                 >
                     🖼️
@@ -219,7 +182,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         !editor.can().undo() ? "disabled" : ""
                     }`}
-                    onClick={() => editor.chain().focus().undo().run()}
+                    onClick={actions.undo}
                     disabled={!editor.can().undo()}
                     title="Отменить"
                 >
@@ -229,7 +192,7 @@ const Toolbar = ({ editor, onBlockInsert, onBlockSave }) => {
                     className={`toolbar-btn ${
                         !editor.can().redo() ? "disabled" : ""
                     }`}
-                    onClick={() => editor.chain().focus().redo().run()}
+                    onClick={actions.redo}
                     disabled={!editor.can().redo()}
                     title="Повторить"
                 >

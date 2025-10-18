@@ -7,8 +7,11 @@ import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
 import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
+import Heading from "@tiptap/extension-heading";
 import Toolbar from "./Toolbar";
+import NotionToolbar from "./NotionToolbar";
 import BlockSelector from "./BlockSelector";
+import "./Editor.css";
 
 const Editor = ({
     content,
@@ -17,12 +20,18 @@ const Editor = ({
     onBlockSelect,
     onBlockSave,
     onBlockDelete,
+    useNotionToolbar = true,
 }) => {
     const [showBlockSelector, setShowBlockSelector] = useState(false);
     const [selectedBlockId, setSelectedBlockId] = useState(null);
     const editor = useEditor({
         extensions: [
-            StarterKit,
+            StarterKit.configure({
+                heading: false,
+            }),
+            Heading.configure({
+                levels: [1, 2, 3],
+            }),
             TextStyle,
             Color,
             TextAlign.configure({
@@ -43,13 +52,21 @@ const Editor = ({
         ],
         content: content || "<p>Начните печатать здесь...</p>",
         onUpdate: ({ editor }) => {
-            onContentChange(editor.getHTML());
+            const jsonContent = editor.getJSON();
+            onContentChange(jsonContent);
         },
+        onSelectionUpdate: ({ editor }) => {},
     });
 
     useEffect(() => {
-        if (editor && content !== editor.getHTML()) {
-            editor.commands.setContent(content);
+        if (editor && content) {
+            // Если content - это JSON объект, используем его напрямую
+            if (typeof content === "object" && content.type) {
+                editor.commands.setContent(content);
+            } else if (typeof content === "string") {
+                // Если content - это HTML строка, конвертируем в JSON
+                editor.commands.setContent(content);
+            }
         }
     }, [content, editor]);
 
@@ -78,26 +95,50 @@ const Editor = ({
 
     return (
         <div className="editor-container">
-            <Toolbar
-                editor={editor}
-                onBlockInsert={() => setShowBlockSelector(true)}
-                onBlockSave={handleBlockSave}
-            />
-            <EditorContent
-                editor={editor}
-                className="editor-content"
-                onMouseUp={() => {
-                    // Проверяем, выделен ли блок при клике
-                    const selection = editor.state.selection;
-                    const selectedText = editor.state.doc.textBetween(
-                        selection.from,
-                        selection.to
-                    );
-                    if (selectedText.trim()) {
-                        // Можно добавить логику для определения, является ли выделенный текст блоком
-                    }
-                }}
-            />
+            {useNotionToolbar ? (
+                <>
+                    <EditorContent
+                        editor={editor}
+                        className="editor-content"
+                        onMouseUp={() => {
+                            // Проверяем, выделен ли блок при клике
+                            const selection = editor.state.selection;
+                            const selectedText = editor.state.doc.textBetween(
+                                selection.from,
+                                selection.to
+                            );
+                            if (selectedText.trim()) {
+                                // Можно добавить логику для определения, является ли выделенный текст блоком
+                            }
+                        }}
+                    />
+
+                    <NotionToolbar editor={editor} />
+                </>
+            ) : (
+                <>
+                    <Toolbar
+                        editor={editor}
+                        onBlockInsert={() => setShowBlockSelector(true)}
+                        onBlockSave={handleBlockSave}
+                    />
+                    <EditorContent
+                        editor={editor}
+                        className="editor-content"
+                        onMouseUp={() => {
+                            // Проверяем, выделен ли блок при клике
+                            const selection = editor.state.selection;
+                            const selectedText = editor.state.doc.textBetween(
+                                selection.from,
+                                selection.to
+                            );
+                            if (selectedText.trim()) {
+                                // Можно добавить логику для определения, является ли выделенный текст блоком
+                            }
+                        }}
+                    />
+                </>
+            )}
 
             {showBlockSelector && (
                 <BlockSelector
